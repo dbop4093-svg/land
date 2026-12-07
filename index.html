@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affordable Housing Limited — Newtown Rajarhat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-panel: #101014;
+      --bg-card: #16151b;
+      --gold-light: #fff0a8;
+      --gold-mid: #d4af37;
+      --gold-deep: #9c7216;
+      --gold-dark: #5c3f05;
+      --text-cream: #f7eed6;
+      --text-muted: #cbb782;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.14), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(156, 114, 22, 0.10), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 12px);
+      color: var(--text-cream);
+      font-family: 'Hind Siliguri', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Gold Embossed Typography & Surfaces */
+    .gold-emboss-text {
+      background: linear-gradient(180deg, #fff6c9 0%, #f1d06b 35%, #c59624 70%, #8c620c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0px 0px 10px rgba(212, 175, 55, 0.25));
+    }
+
+    .gold-frame {
+      position: relative;
+      background: linear-gradient(145deg, #141318 0%, #0b0b0e 100%);
+      border: 2px solid var(--gold-mid);
+      box-shadow:
+        0 0 0 5px #09090b,
+        0 0 0 7px var(--gold-deep),
+        0 20px 55px rgba(0, 0, 0, 0.92),
+        inset 0 0 35px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Decorative Corner Ornaments */
+    .corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--gold-light);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; }
+    .corner.tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; }
+    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; }
+    .corner.br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; }
+
+    /* ================= LOCK SCREEN ================= */
+    #lock-screen {
+      width: 100%;
+      max-width: 680px;
+      padding: 36px 28px;
+      text-align: center;
+      border-radius: 6px;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .emblem-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .company-caption {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.55rem, 4vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      line-height: 1.15;
+    }
+
+    .company-subcaption {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Land Map Container */
+    .map-box {
+      margin: 20px auto;
+      padding: 12px;
+      background: #0d0d11;
+      border: 1.5px solid var(--gold-mid);
+      box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.16), 0 6px 20px rgba(0, 0, 0, 0.7);
+      border-radius: 4px;
+      max-width: 560px;
+    }
+
+    .map-title-bengali {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    /* Auth Form */
+    .auth-panel {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .auth-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .auth-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    #password-input {
+      flex: 1 1 210px;
+      padding: 12px 16px;
+      background: #09090c;
+      border: 1.5px solid var(--gold-mid);
+      color: var(--gold-light);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-align: center;
+      border-radius: 4px;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    #password-input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45), inset 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .gold-btn {
+      padding: 12px 26px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #140e00;
+      background: linear-gradient(180deg, #fff1a6 0%, #dfb84c 45%, #a87914 100%);
+      border: 1px solid #fff3b8;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.55);
+    }
+
+    .gold-btn:active {
+      transform: translateY(1px);
+    }
+
+    #error-msg {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    /* ================= INSIDE DOCUMENT PAGE ================= */
+    #inside-page {
+      display: none;
+      width: 100%;
+      max-width: 820px;
+      padding: 42px 34px;
+      border-radius: 6px;
+      animation: fadeIn 0.7s ease-out;
+    }
+
+    /* Ornamental Gold Divider */
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-mid), var(--gold-light), var(--gold-mid), transparent);
+      margin: 22px 0;
+      position: relative;
+    }
+
+    .gold-divider::after {
+      content: "❖";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #111015;
+      color: var(--gold-light);
+      padding: 0 12px;
+      font-size: 1rem;
+    }
+
+    /* Top Applicant Header */
+    .applicant-header {
+      text-align: center;
+      padding: 18px 20px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.09), rgba(212, 175, 55, 0.02));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 4px;
+    }
+
+    .applicant-header .doc-tag {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .applicant-detail {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--text-cream);
+    }
+
+    .applicant-detail span.highlight-gold {
+      color: var(--gold-light);
+    }
+
+    /* Square Booking Block */
+    .square-booking-block {
+      max-width: 580px;
+      margin: 26px auto;
+      padding: 28px 24px;
+      background: linear-gradient(160deg, #17161d 0%, #0c0c10 100%);
+      border: 2.5px solid var(--gold-mid);
+      box-shadow:
+        0 0 0 4px #0c0c10,
+        0 0 0 5.5px var(--gold-deep),
+        0 12px 32px rgba(0, 0, 0, 0.85),
+        inset 0 0 28px rgba(212, 175, 55, 0.14);
+      text-align: center;
+      position: relative;
+    }
+
+    .square-logo-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .booking-bengali-text {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(1.22rem, 2.7vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.8;
+      color: #fff6d9;
+      padding: 14px;
+      background: rgba(212, 175, 55, 0.07);
+      border-top: 1px solid rgba(212, 175, 55, 0.4);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    /* Financial Ledger Box */
+    .financial-panel {
+      max-width: 560px;
+      margin: 22px auto;
+      padding: 20px 24px;
+      background: linear-gradient(180deg, #16151c 0%, #0e0e12 100%);
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .finance-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px;
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+      font-weight: 700;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.35);
+    }
+
+    .finance-row:last-child {
+      border-bottom: none;
+    }
+
+    .finance-label {
+      color: var(--text-cream);
+      font-family: 'Noto Serif Bengali', serif;
+    }
+
+    .finance-amount {
+      font-family: 'Cinzel', 'Noto Serif Bengali', serif;
+      color: var(--gold-light);
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      letter-spacing: 0.5px;
+    }
+
+    /* Official Round Seal Section */
+    .seal-footer {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .seal-container {
+      filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.35));
+      transform: rotate(-4deg);
+      transition: transform 0.3s ease;
+    }
+
+    .seal-container:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .logout-bar {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .lock-again-btn {
+      background: transparent;
+      border: 1px solid var(--gold-deep);
+      color: var(--text-muted);
+      padding: 7px 18px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .lock-again-btn:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      body { background: #0a0a0d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #lock-screen, .logout-bar { display: none !important; }
+      #inside-page { display: block !important; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Definitions for Gold Gradients & Reusable Land Map -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff6c7"/>
+        <stop offset="35%" stop-color="#ebd06d"/>
+        <stop offset="70%" stop-color="#c39222"/>
+        <stop offset="100%" stop-color="#7c5407"/>
+      </linearGradient>
+      <linearGradient id="goldDiag" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff3b0"/>
+        <stop offset="50%" stop-color="#d4af37"/>
+        <stop offset="100%" stop-color="#8b610a"/>
+      </linearGradient>
+      <filter id="embossShadow" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.9"/>
+      </filter>
+
+      <!-- Reusable Powerful Housing & Construction Emblem with Olive Leaves -->
+      <symbol id="housing-emblem" viewBox="0 0 520 210">
+        <!-- Left Olive Branch -->
+        <g fill="url(#goldDiag)" filter="url(#embossShadow)">
+          <path d="M150,175 Q95,140 82,65" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="78" cy="56" rx="7" ry="16" transform="rotate(-15 78 56)"/>
+          <ellipse cx="68" cy="82" rx="7" ry="16" transform="rotate(-48 68 82)"/>
+          <ellipse cx="95" cy="78" rx="6" ry="15" transform="rotate(22 95 78)"/>
+          <ellipse cx="74" cy="112" rx="7" ry="17" transform="rotate(-55 74 112)"/>
+          <ellipse cx="105" cy="105" rx="6" ry="15" transform="rotate(25 105 105)"/>
+          <ellipse cx="90" cy="140" rx="7" ry="17" transform="rotate(-52 90 140)"/>
+          <ellipse cx="122" cy="132" rx="6" ry="15" transform="rotate(28 122 132)"/>
+          <ellipse cx="115" cy="164" rx="7" ry="16" transform="rotate(-42 115 164)"/>
+          <ellipse cx="142" cy="154" rx="6" ry="14" transform="rotate(30 142 154)"/>
+        </g>
+
+        <!-- Right Olive Branch (Mirrored) -->
+        <g fill="url(#goldDiag)" filter="url(#embossShadow)" transform="translate(520,0) scale(-1,1)">
+          <path d="M150,175 Q95,140 82,65" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="78" cy="56" rx="7" ry="16" transform="rotate(-15 78 56)"/>
+          <ellipse cx="68" cy="82" rx="7" ry="16" transform="rotate(-48 68 82)"/>
+          <ellipse cx="95" cy="78" rx="6" ry="15" transform="rotate(22 95 78)"/>
+          <ellipse cx="74" cy="112" rx="7" ry="17" transform="rotate(-55 74 112)"/>
+          <ellipse cx="105" cy="105" rx="6" ry="15" transform="rotate(25 105 105)"/>
+          <ellipse cx="90" cy="140" rx="7" ry="17" transform="rotate(-52 90 140)"/>
+          <ellipse cx="122" cy="132" rx="6" ry="15" transform="rotate(28 122 132)"/>
+          <ellipse cx="115" cy="164" rx="7" ry="16" transform="rotate(-42 115 164)"/>
+          <ellipse cx="142" cy="154" rx="6" ry="14" transform="rotate(30 142 154)"/>
+        </g>
+
+        <!-- Center Powerful Housing & Construction Architecture -->
+        <g filter="url(#embossShadow)">
+          <!-- Shield / Crest Backing -->
+          <polygon points="260,14 358,52 344,162 260,196 176,162 162,52" fill="#121116" stroke="url(#goldGrad)" stroke-width="4"/>
+          <polygon points="260,22 350,57 337,156 260,188 183,156 170,57" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.7"/>
+
+          <!-- High-Rise Construction Towers Behind -->
+          <rect x="215" y="68" width="24" height="82" fill="url(#goldDiag)"/>
+          <rect x="281" y="58" width="26" height="92" fill="url(#goldDiag)"/>
+          <!-- Tower Windows -->
+          <g fill="#121116">
+            <rect x="220" y="75" width="5" height="6"/><rect x="229" y="75" width="5" height="6"/>
+            <rect x="220" y="86" width="5" height="6"/><rect x="229" y="86" width="5" height="6"/>
+            <rect x="220" y="97" width="5" height="6"/><rect x="229" y="97" width="5" height="6"/>
+            <rect x="287" y="66" width="5" height="6"/><rect x="296" y="66" width="5" height="6"/>
+            <rect x="287" y="77" width="5" height="6"/><rect x="296" y="77" width="5" height="6"/>
+            <rect x="287" y="88" width="5" height="6"/><rect x="296" y="88" width="5" height="6"/>
+          </g>
+
+          <!-- Bold Central Gable Roof & Villa Structure -->
+          <polygon points="260,72 192,122 206,122 260,83 314,122 328,122" fill="url(#goldGrad)"/>
+          <polygon points="260,87 212,122 308,122" fill="#18161d" stroke="url(#goldGrad)" stroke-width="2.5"/>
+          <rect x="216" y="122" width="88" height="32" fill="url(#goldGrad)"/>
+          <!-- Pillars & Entrance -->
+          <rect x="249" y="130" width="22" height="24" fill="#121116"/>
+          <rect x="226" y="132" width="12" height="12" fill="#121116"/>
+          <rect x="282" y="132" width="12" height="12" fill="#121116"/>
+
+          <!-- Bold Foundation Base Bar -->
+          <rect x="186" y="154" width="148" height="8" rx="2" fill="url(#goldGrad)"/>
+        </g>
+      </symbol>
+
+      <!-- Reusable Land Map of Newtown Rajarhat, Kolkata -->
+      <symbol id="newtown-land-map" viewBox="0 0 540 240">
+        <!-- Map Background -->
+        <rect x="2" y="2" width="536" height="236" rx="4" fill="#0c0e13" stroke="url(#goldGrad)" stroke-width="2"/>
+        
+        <!-- Survey Grid Lines -->
+        <g stroke="rgba(212,175,55,0.16)" stroke-width="1">
+          <line x1="0" y1="48" x2="540" y2="48"/>
+          <line x1="0" y1="96" x2="540" y2="96"/>
+          <line x1="0" y1="144" x2="540" y2="144"/>
+          <line x1="0" y1="192" x2="540" y2="192"/>
+          <line x1="90" y1="0" x2="90" y2="240"/>
+          <line x1="180" y1="0" x2="180" y2="240"/>
+          <line x1="270" y1="0" x2="270" y2="240"/>
+          <line x1="360" y1="0" x2="360" y2="240"/>
+          <line x1="450" y1="0" x2="450" y2="240"/>
+        </g>
+
+        <!-- Waterbodies / Eco Park Lake & Canal -->
+        <path d="M125,35 Q155,28 175,52 Q185,78 152,88 Q120,82 125,35 Z" fill="rgba(45, 115, 145, 0.35)" stroke="#62b6cb" stroke-width="1.2"/>
+        <path d="M15,185 Q180,175 340,195 T525,180" fill="none" stroke="rgba(72, 149, 179, 0.45)" stroke-width="6"/>
+
+        <!-- Major Arterial Highways (MAR / Biswa Bangla Sarani / Rajarhat Expressway) -->
+        <path d="M225,5 L245,235" fill="none" stroke="#c9a236" stroke-width="7" opacity="0.85"/>
+        <path d="M225,5 L245,235" fill="none" stroke="#fff3b0" stroke-width="1.2" stroke-dasharray="6,4"/>
+        <path d="M10,122 L530,108" fill="none" stroke="#c9a236" stroke-width="6" opacity="0.8"/>
+        <path d="M10,122 L530,108" fill="none" stroke="#fff3b0" stroke-width="1" stroke-dasharray="6,4"/>
+
+        <!-- Land Plot Sectors (Action Area I, II, III & Rajarhat Mouza Plots) -->
+        <g stroke="#d4af37" stroke-width="1.3" fill="rgba(212, 175, 55, 0.12)">
+          <!-- Action Area I -->
+          <polygon points="42,32 110,32 115,105 38,108"/>
+          <!-- Action Area II -->
+          <polygon points="258,24 395,24 402,98 252,102"/>
+          <!-- Action Area III / Rajarhat Land Zone -->
+          <polygon points="262,126 495,120 502,175 268,180"/>
+          <!-- Highlighted Booked Plot Sector -->
+          <polygon points="315,132 385,130 388,168 318,170" fill="rgba(255, 224, 102, 0.32)" stroke="#fff3b0" stroke-width="2"/>
+        </g>
+
+        <!-- Plot & Landmark Labels -->
+        <g font-family="'Cinzel', sans-serif" font-size="9" fill="#d9c382" letter-spacing="1">
+          <text x="48" y="68">ACTION AREA - I</text>
+          <text x="129" y="64" fill="#90e0ef" font-size="8">ECO PARK</text>
+          <text x="285" y="58">ACTION AREA - II</text>
+          <text x="415" y="62">RAJARHAT</text>
+          <text x="275" y="154" fill="#fff3b0" font-weight="bold">PLOT ZONE</text>
+          <text x="18" y="218" font-size="8.5">KOLKATA — NEWTOWN RAJARHAT LAND SURVEY MAP</text>
+        </g>
+
+        <!-- Location Pin Marker -->
+        <g transform="translate(351, 134)">
+          <circle cx="0" cy="0" r="11" fill="rgba(255, 215, 0, 0.25)"/>
+          <path d="M0,-14 C-6,-14 -10,-9 -10,-4 C-10,3 0,13 0,13 C0,13 10,3 10,-4 C10,-9 6,-14 0,-14 Z" fill="#ff3b3b" stroke="#fff3b0" stroke-width="1.5"/>
+          <circle cx="0" cy="-4" r="3.2" fill="#fff3b0"/>
+        </g>
+
+        <!-- Prominent Bengali Title Banner inside the Land Map -->
+        <rect x="135" y="88" width="270" height="38" rx="4" fill="rgba(10, 10, 14, 0.92)" stroke="url(#goldGrad)" stroke-width="1.8"/>
+        <text x="270" y="113" text-anchor="middle" font-family="'Noto Serif Bengali', serif" font-size="20" font-weight="900" fill="url(#goldGrad)">
+          নিউটাউন রাজারহাট
+        </text>
+
+        <!-- Compass Rose -->
+        <g transform="translate(502, 34)">
+          <circle cx="0" cy="0" r="16" fill="rgba(10,10,14,0.8)" stroke="#d4af37" stroke-width="1.2"/>
+          <polygon points="0,-13 3,0 0,13 -3,0" fill="#d4af37"/>
+          <polygon points="-13,0 0,-3 13,0 0,3" fill="#d4af37"/>
+          <text x="0" y="-17" text-anchor="middle" font-size="8" fill="#fff3b0" font-family="Cinzel">N</text>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== 1. GOLD-EMBOSSED LOCK SCREEN ==================== -->
+  <section id="lock-screen" class="gold-frame" aria-label="Security Lock Screen">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <!-- Big, Bold Housing Construction Logo with Olive Leaves -->
+    <div class="emblem-wrapper">
+      <svg width="100%" style="max-width: 460px; height: auto;" viewBox="0 0 520 210" role="img" aria-label="Affordable Housing Logo">
+        <use href="#housing-emblem"/>
+      </svg>
+      <h1 class="company-caption gold-emboss-text">AFFORDABLE HOUSING</h1>
+      <p class="company-subcaption">Housing &amp; Land Development</p>
+    </div>
+
+    <!-- Land Map of Newtown Area of Kolkata -->
+    <div class="map-box">
+      <div class="map-title-bengali gold-emboss-text">নিউটাউন রাজারহাট, কলকাতা</div>
+      <svg width="100%" style="height: auto; display: block;" viewBox="0 0 540 240" role="img" aria-label="Newtown Rajarhat Land Map">
+        <use href="#newtown-land-map"/>
+      </svg>
+    </div>
+
+    <!-- Password Gate -->
+    <form class="auth-panel" id="unlock-form" autocomplete="off">
+      <label for="password-input" class="auth-label">Enter Access Password</label>
+      <div class="auth-controls">
+        <input type="password" id="password-input" placeholder="••••••••" required />
+        <button type="submit" class="gold-btn">Unlock</button>
+      </div>
+      <div id="error-msg" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- ==================== 2. INSIDE PROTECTED PAGE ==================== -->
+  <main id="inside-page" class="gold-frame" aria-label="Land Booking Certificate">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <!-- Top Applicant Information in Bengali -->
+    <header class="applicant-header">
+      <div class="doc-tag">আবেদনকারীর বিবরণ ও জমি বুকিং নথি</div>
+      <div class="applicant-detail">
+        <div>আবেদনকারীর নাম: <span class="highlight-gold">রাণু নস্কর</span></div>
+        <div>স্বামীর নাম: <span class="highlight-gold">দীপঙ্কর আচার্য</span></div>
+        <div>ঠিকানা: <span class="highlight-gold">বাগুইআটি, কলকাতা ১৫৯</span></div>
+      </div>
+    </header>
+
+    <div class="gold-divider"></div>
+
+    <!-- Square Block: Housing Logo + Land Booked Details in Bengali -->
+    <section class="square-booking-block">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <svg width="100%" style="max-width: 340px; height: auto;" viewBox="0 0 520 210" role="img" aria-label="Affordable Housing Emblem">
+        <use href="#housing-emblem"/>
+      </svg>
+      <div class="square-logo-title gold-emboss-text">AFFORDABLE HOUSING</div>
+
+      <div class="booking-bengali-text">
+        বুকিংকৃত জমি: নিউটাউন রাজারহাট এলাকায় প্রতি কাঠা ৪৫,০০০ টাকা দরে মোট ৭ কাঠা জমি বুক করা হয়েছে।
+      </div>
+    </section>
+
+    <!-- Same Newtown Rajarhat Land Map -->
+    <section class="map-box">
+      <div class="map-title-bengali gold-emboss-text">নিউটাউন রাজারহাট — প্রকল্প মানচিত্র</div>
+      <svg width="100%" style="height: auto; display: block;" viewBox="0 0 540 240" role="img" aria-label="Newtown Rajarhat Land Map">
+        <use href="#newtown-land-map"/>
+      </svg>
+    </section>
+
+    <!-- Financial Summary (Balance Due & Booking Amount Paid) -->
+    <section class="financial-panel">
+      <div class="finance-row">
+        <span class="finance-label">বকেয়া অর্থ (Balance Due):</span>
+        <span class="finance-amount">₹ ২,৬৫,০০০/- (Rs. 2,65,000)</span>
+      </div>
+      <div class="finance-row">
+        <span class="finance-label">প্রদত্ত বুকিং অর্থ (Booking Amount Paid):</span>
+        <span class="finance-amount">₹ ৮৫,৫০০/- (Rs. 85,500)</span>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- Round Official Seal of Affordable Housing Limited, Newtown Rajarhat -->
+    <footer class="seal-footer">
+      <div class="seal-container">
+        <svg width="210" height="210" viewBox="0 0 240 240" role="img" aria-label="Official Seal of Affordable Housing Limited, Newtown Rajarhat">
+          <defs>
+            <path id="topArc" d="M 32,120 A 88,88 0 1,1 208,120" />
+            <path id="bottomArc" d="M 206,126 A 86,86 0 0,1 34,126" />
+          </defs>
+
+          <!-- Outer Serrated / Double Gold Rings -->
+          <circle cx="120" cy="120" r="112" fill="rgba(16, 15, 20, 0.95)" stroke="url(#goldGrad)" stroke-width="4"/>
+          <circle cx="120" cy="120" r="104" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="120" cy="120" r="70" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+
+          <!-- Circular Text Top: AFFORDABLE HOUSING LIMITED -->
+          <text font-family="'Cinzel', serif" font-size="12.2" font-weight="900" fill="url(#goldGrad)" letter-spacing="1.8">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+              AFFORDABLE HOUSING LIMITED
+            </textPath>
+          </text>
+
+          <!-- Circular Text Bottom: NEWTOWN RAJARHAT -->
+          <text font-family="'Cinzel', serif" font-size="11.5" font-weight="700" fill="url(#goldGrad)" letter-spacing="2">
+            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+              • NEWTOWN RAJARHAT •
+            </textPath>
+          </text>
+
+          <!-- Center Seal Emblem -->
+          <g transform="translate(120, 118)">
+            <polygon points="0,-36 -34,-10 -24,-10 0,-28 24,-10 34,-10" fill="url(#goldGrad)"/>
+            <rect x="-22" y="-10" width="44" height="22" fill="url(#goldGrad)"/>
+            <rect x="-6" y="-2" width="12" height="14" fill="#100f14"/>
+            <text x="0" y="27" text-anchor="middle" font-family="'Noto Serif Bengali', serif" font-size="11" font-weight="700" fill="#fff0a8">
+              নিউটাউন রাজারহাট
+            </text>
+            <text x="0" y="41" text-anchor="middle" font-family="'Cinzel', serif" font-size="8.5" font-weight="700" fill="#d4af37" letter-spacing="1.5">
+              OFFICIAL SEAL
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="logout-bar">
+        <button type="button" class="lock-again-btn" id="lock-btn">Lock Document</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const PASSCODE = "xyz1234";
+      const form = document.getElementById("unlock-form");
+      const input = document.getElementById("password-input");
+      const errorMsg = document.getElementById("error-msg");
+      const lockScreen = document.getElementById("lock-screen");
+      const insidePage = document.getElementById("inside-page");
+      const lockBtn = document.getElementById("lock-btn");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (input.value.trim() === PASSCODE) {
+          errorMsg.textContent = "";
+          lockScreen.style.display = "none";
+          insidePage.style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          errorMsg.textContent = "ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন। (Invalid Password)";
+          input.value = "";
+          input.focus();
+        }
+      });
+
+      lockBtn.addEventListener("click", function () {
+        input.value = "";
+        errorMsg.textContent = "";
+        insidePage.style.display = "none";
+        lockScreen.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
