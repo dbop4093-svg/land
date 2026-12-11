@@ -1145,7 +1145,7 @@
 
   <script>
     (function () {
-      const PASSCODE = "xyz1234";
+      const PASSCODE = "barbarossa";
       const form = document.getElementById("unlock-form");
       const input = document.getElementById("password-input");
       const errorMsg = document.getElementById("error-msg");
@@ -1156,7 +1156,7 @@
       // Unlock logic
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (input.value.trim() === PASSCODE) {
+        if (input.value.trim().toLowerCase() === PASSCODE) {
           errorMsg.textContent = "";
           lockScreen.style.display = "none";
           insidePage.style.display = "block";
