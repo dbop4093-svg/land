@@ -128,6 +128,7 @@
       font-weight: 900;
       letter-spacing: 1px;
       margin-bottom: 8px;
+      text-align: center;
     }
 
     /* Auth Form */
@@ -217,6 +218,58 @@
       padding: 42px 34px;
       border-radius: 6px;
       animation: fadeIn 0.7s ease-out;
+    }
+
+    /* Navigation Tabs Bar for Land Menu / Flat Menu */
+    .menu-nav-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .menu-tab-btn {
+      flex: 1 1 200px;
+      max-width: 260px;
+      padding: 13px 22px;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1.5px solid var(--gold-deep);
+      background: linear-gradient(180deg, #1b1a22 0%, #101015 100%);
+      color: var(--text-muted);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .menu-tab-btn span.bn-sub {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: none;
+    }
+
+    .menu-tab-btn:hover {
+      border-color: var(--gold-mid);
+      color: var(--gold-light);
+    }
+
+    .menu-tab-btn.active {
+      background: linear-gradient(180deg, #fff1a6 0%, #dfb84c 48%, #a87914 100%);
+      color: #140e00;
+      border-color: #fff5c0;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
 
     /* Ornamental Gold Divider */
@@ -324,6 +377,8 @@
       font-size: clamp(1.05rem, 2.4vw, 1.3rem);
       font-weight: 700;
       border-bottom: 1px dashed rgba(212, 175, 55, 0.35);
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .finance-row:last-child {
@@ -340,6 +395,175 @@
       color: var(--gold-light);
       font-size: clamp(1.15rem, 2.6vw, 1.45rem);
       letter-spacing: 0.5px;
+    }
+
+    /* ================= PAYMENT HISTORY LINK & BLUE/WHITE TABLE ================= */
+    .payment-history-action {
+      text-align: center;
+      margin: 22px auto 12px;
+    }
+
+    .payment-history-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 26px;
+      font-family: 'Cinzel', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(180deg, #1d63b8 0%, #0f3d7a 100%);
+      border: 1.5px solid #63a4ff;
+      border-radius: 6px;
+      box-shadow: 0 5px 18px rgba(21, 101, 192, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .payment-history-link:hover {
+      background: linear-gradient(180deg, #2573d1 0%, #144d99 100%);
+      box-shadow: 0 7px 24px rgba(33, 150, 243, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .payment-history-link:active {
+      transform: translateY(1px);
+    }
+
+    .payment-history-drawer {
+      display: none;
+      max-width: 640px;
+      margin: 18px auto 24px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #1565c0;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 0 3px rgba(212, 175, 55, 0.4);
+      animation: fadeIn 0.35s ease-out;
+      background: #ffffff;
+    }
+
+    .payment-history-drawer.open {
+      display: block;
+    }
+
+    .ph-header-bar {
+      background: linear-gradient(90deg, #0b356b 0%, #1565c0 50%, #0b356b 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ph-header-title {
+      font-family: 'Cinzel', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .ph-header-sub {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #dbeafe;
+    }
+
+    .ph-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    .ph-table thead th {
+      background-color: #104a8e;
+      color: #ffffff;
+      font-family: 'Cinzel', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      border-bottom: 2px solid #092d59;
+    }
+
+    .ph-table thead th:first-child { text-align: center; width: 64px; }
+    .ph-table thead th:nth-child(2) { text-align: left; }
+    .ph-table thead th:last-child { text-align: right; }
+
+    /* Alternating Crisp Blue and White Rows */
+    .ph-table tbody tr:nth-child(odd) {
+      background-color: #dbeafe; /* Crisp Light Blue Row */
+      color: #09254a;
+    }
+
+    .ph-table tbody tr:nth-child(even) {
+      background-color: #ffffff; /* Crisp Pure White Row */
+      color: #0b2d59;
+    }
+
+    .ph-table tbody td {
+      padding: 12px 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      border-bottom: 1px solid #bfdbfe;
+    }
+
+    .ph-table tbody td:first-child {
+      text-align: center;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .ph-table tbody td:nth-child(2) {
+      text-align: left;
+    }
+
+    .ph-table tbody td:last-child {
+      text-align: right;
+      font-family: 'Cinzel', 'Hind Siliguri', sans-serif;
+      font-weight: 700;
+      color: #072142;
+    }
+
+    .ph-date-note {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-top: 1px;
+    }
+
+    .ph-table tfoot tr {
+      background-color: #0d3b75;
+      color: #ffffff;
+    }
+
+    .ph-table tfoot td {
+      padding: 14px 16px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      border-top: 2px solid #60a5fa;
+    }
+
+    .ph-table tfoot td.total-label {
+      font-family: 'Cinzel', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .ph-table tfoot td.total-val {
+      text-align: right;
+      font-family: 'Cinzel', 'Hind Siliguri', sans-serif;
+      color: #fff0a8;
+      font-size: 1.2rem;
     }
 
     /* Official Round Seal Section */
@@ -385,15 +609,30 @@
       color: var(--gold-light);
     }
 
+    .menu-view-section {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .menu-view-section.active {
+      display: block;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @media (max-width: 540px) {
+      #inside-page { padding: 28px 16px; }
+      .ph-table thead th, .ph-table tbody td, .ph-table tfoot td { padding: 10px 10px; font-size: 0.94rem; }
+    }
+
     @media print {
       body { background: #0a0a0d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      #lock-screen, .logout-bar { display: none !important; }
+      #lock-screen, .logout-bar, .menu-nav-bar { display: none !important; }
       #inside-page { display: block !important; box-shadow: none; }
+      .payment-history-drawer { display: block !important; }
     }
   </style>
 </head>
@@ -590,60 +829,268 @@
   </section>
 
   <!-- ==================== 2. INSIDE PROTECTED PAGE ==================== -->
-  <main id="inside-page" class="gold-frame" aria-label="Land Booking Certificate">
+  <main id="inside-page" class="gold-frame" aria-label="Booking Certificate Portal">
     <div class="corner tl"></div>
     <div class="corner tr"></div>
     <div class="corner bl"></div>
     <div class="corner br"></div>
 
-    <!-- Top Applicant Information in Bengali -->
-    <header class="applicant-header">
-      <div class="doc-tag">আবেদনকারীর বিবরণ ও জমি বুকিং নথি</div>
-      <div class="applicant-detail">
-        <div>আবেদনকারীর নাম: <span class="highlight-gold">রাণু নস্কর</span></div>
-        <div>স্বামীর নাম: <span class="highlight-gold">দীপঙ্কর আচার্য</span></div>
-        <div>ঠিকানা: <span class="highlight-gold">বাগুইআটি, কলকাতা ১৫৯</span></div>
+    <!-- Menu Navigation Tabs: Land Menu & Flat Menu -->
+    <nav class="menu-nav-bar" aria-label="Property Menu Navigation">
+      <button type="button" class="menu-tab-btn active" id="tab-land-btn" data-target="land-menu-view">
+        <span>Land Menu</span>
+        <span class="bn-sub">জমি বুকিং নথি</span>
+      </button>
+      <button type="button" class="menu-tab-btn" id="tab-flat-btn" data-target="flat-menu-view">
+        <span>Flat Menu</span>
+        <span class="bn-sub">ফ্ল্যাট বুকিং নথি</span>
+      </button>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- VIEW A: LAND MENU PAGE (Existing Land Booking Certificate)        -->
+    <!-- ================================================================ -->
+    <div id="land-menu-view" class="menu-view-section active">
+      <!-- Top Applicant Information in Bengali -->
+      <header class="applicant-header">
+        <div class="doc-tag">আবেদনকারীর বিবরণ ও জমি বুকিং নথি (Land Menu)</div>
+        <div class="applicant-detail">
+          <div>আবেদনকারীর নাম: <span class="highlight-gold">রাণু নস্কর</span></div>
+          <div>স্বামীর নাম: <span class="highlight-gold">দীপঙ্কর আচার্য</span></div>
+          <div>ঠিকানা: <span class="highlight-gold">বাগুইআটি, কলকাতা ১৫৯</span></div>
+        </div>
+      </header>
+
+      <div class="gold-divider"></div>
+
+      <!-- Square Block: Housing Logo + Land Booked Details in Bengali -->
+      <section class="square-booking-block">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <svg width="100%" style="max-width: 340px; height: auto;" viewBox="0 0 520 210" role="img" aria-label="Affordable Housing Emblem">
+          <use href="#housing-emblem"/>
+        </svg>
+        <div class="square-logo-title gold-emboss-text">AFFORDABLE HOUSING</div>
+
+        <div class="booking-bengali-text">
+          বুকিংকৃত জমি: নিউটাউন রাজারহাট এলাকায় প্রতি কাঠা ৪৫,০০০ টাকা দরে মোট ৭ কাঠা জমি বুক করা হয়েছে।
+        </div>
+      </section>
+
+      <!-- Same Newtown Rajarhat Land Map -->
+      <section class="map-box">
+        <div class="map-title-bengali gold-emboss-text">নিউটাউন রাজারহাট — প্রকল্প মানচিত্র</div>
+        <svg width="100%" style="height: auto; display: block;" viewBox="0 0 540 240" role="img" aria-label="Newtown Rajarhat Land Map">
+          <use href="#newtown-land-map"/>
+        </svg>
+      </section>
+
+      <!-- Financial Summary (Balance Due & Booking Amount Paid) -->
+      <section class="financial-panel">
+        <div class="finance-row">
+          <span class="finance-label">বকেয়া অর্থ (Balance Due):</span>
+          <span class="finance-amount">₹ ২,৬৫,০০০/- (Rs. 2,65,000)</span>
+        </div>
+        <div class="finance-row">
+          <span class="finance-label">প্রদত্ত বুকিং অর্থ (Booking Amount Paid):</span>
+          <span class="finance-amount">₹ ৮৫,৫০০/- (Rs. 85,500)</span>
+        </div>
+      </section>
+
+      <!-- Land Menu Payment History Link -->
+      <div class="payment-history-action">
+        <a href="#land-payment-history" class="payment-history-link" id="toggle-land-ph" role="button" aria-expanded="false">
+          <span>📋 Payment History</span>
+        </a>
       </div>
-    </header>
 
-    <div class="gold-divider"></div>
+      <!-- Land Menu Payment History Table (Blue and White Rows, 8 Payments, Total = 1,35,000.00) -->
+      <section id="land-payment-history" class="payment-history-drawer" aria-label="Land Payment History">
+        <div class="ph-header-bar">
+          <div class="ph-header-title">Land Payment History Ledger</div>
+          <div class="ph-header-sub">Dec 2025 – 01 Dec 2026 (8 Installments)</div>
+        </div>
+        <table class="ph-table">
+          <thead>
+            <tr>
+              <th>Sl.</th>
+              <th>Payment Date</th>
+              <th>Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>15 Dec 2025</td>
+              <td>₹ 8,500.00</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td>28 Jan 2026</td>
+              <td>₹ 8,500.00</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td>14 Mar 2026</td>
+              <td>₹ 8,500.00</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>19 May 2026</td>
+              <td>₹ 8,500.00</td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td>11 Jul 2026</td>
+              <td>₹ 8,500.00</td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td>09 Sep 2026</td>
+              <td>₹ 8,500.00</td>
+            </tr>
+            <tr>
+              <td>07</td>
+              <td>24 Oct 2026</td>
+              <td>₹ 9,000.00</td>
+            </tr>
+            <tr>
+              <td>08</td>
+              <td>01 Dec 2026</td>
+              <td>₹ 75,000.00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" class="total-label">Total Payment Received (8 Installments)</td>
+              <td class="total-val">₹ 1,35,000.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </div>
 
-    <!-- Square Block: Housing Logo + Land Booked Details in Bengali -->
-    <section class="square-booking-block">
-      <div class="corner tl"></div>
-      <div class="corner tr"></div>
-      <div class="corner bl"></div>
-      <div class="corner br"></div>
+    <!-- ================================================================ -->
+    <!-- VIEW B: FLAT MENU PAGE (Flat Booking Certificate)                -->
+    <!-- ================================================================ -->
+    <div id="flat-menu-view" class="menu-view-section">
+      <!-- Top Applicant Information in Bengali -->
+      <header class="applicant-header">
+        <div class="doc-tag">আবেদনকারীর বিবরণ ও ফ্ল্যাট বুকিং নথি (Flat Menu)</div>
+        <div class="applicant-detail">
+          <div>আবেদনকারীর নাম: <span class="highlight-gold">রাণু নস্কর</span></div>
+          <div>স্বামীর নাম: <span class="highlight-gold">দীপঙ্কর আচার্য</span></div>
+          <div>ঠিকানা: <span class="highlight-gold">বাগুইআটি, কলকাতা ১৫৯</span></div>
+        </div>
+      </header>
 
-      <svg width="100%" style="max-width: 340px; height: auto;" viewBox="0 0 520 210" role="img" aria-label="Affordable Housing Emblem">
-        <use href="#housing-emblem"/>
-      </svg>
-      <div class="square-logo-title gold-emboss-text">AFFORDABLE HOUSING</div>
+      <div class="gold-divider"></div>
 
-      <div class="booking-bengali-text">
-        বুকিংকৃত জমি: নিউটাউন রাজারহাট এলাকায় প্রতি কাঠা ৪৫,০০০ টাকা দরে মোট ৭ কাঠা জমি বুক করা হয়েছে।
+      <!-- Square Block: Housing Logo + Flat Booked Details in Bengali -->
+      <section class="square-booking-block">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <svg width="100%" style="max-width: 340px; height: auto;" viewBox="0 0 520 210" role="img" aria-label="Affordable Housing Emblem">
+          <use href="#housing-emblem"/>
+        </svg>
+        <div class="square-logo-title gold-emboss-text">AFFORDABLE HOUSING</div>
+
+        <div class="booking-bengali-text">
+          বুকিংকৃত ফ্ল্যাট: নিউটাউন রাজারহাট আবাসন প্রকল্পে আধুনিক ২ বিএইচকে (2 BHK) আবাসিক ফ্ল্যাট বুক করা হয়েছে।
+        </div>
+      </section>
+
+      <!-- Same Newtown Rajarhat Project Map -->
+      <section class="map-box">
+        <div class="map-title-bengali gold-emboss-text">নিউটাউন রাজারহাট — আবাসন প্রকল্প মানচিত্র</div>
+        <svg width="100%" style="height: auto; display: block;" viewBox="0 0 540 240" role="img" aria-label="Newtown Rajarhat Project Map">
+          <use href="#newtown-land-map"/>
+        </svg>
+      </section>
+
+      <!-- Flat Financial Summary -->
+      <section class="financial-panel">
+        <div class="finance-row">
+          <span class="finance-label">প্রকল্পের অবস্থান (Project Location):</span>
+          <span class="finance-amount">Newtown Rajarhat</span>
+        </div>
+        <div class="finance-row">
+          <span class="finance-label">মোট পরিশোধিত কিস্তি (6 Installments Total):</span>
+          <span class="finance-amount">₹ ২,৬৭,০০০/- (Rs. 2,67,000)</span>
+        </div>
+      </section>
+
+      <!-- Flat Menu Payment History Link -->
+      <div class="payment-history-action">
+        <a href="#flat-payment-history" class="payment-history-link" id="toggle-flat-ph" role="button" aria-expanded="false">
+          <span>📋 Payment History</span>
+        </a>
       </div>
-    </section>
 
-    <!-- Same Newtown Rajarhat Land Map -->
-    <section class="map-box">
-      <div class="map-title-bengali gold-emboss-text">নিউটাউন রাজারহাট — প্রকল্প মানচিত্র</div>
-      <svg width="100%" style="height: auto; display: block;" viewBox="0 0 540 240" role="img" aria-label="Newtown Rajarhat Land Map">
-        <use href="#newtown-land-map"/>
-      </svg>
-    </section>
-
-    <!-- Financial Summary (Balance Due & Booking Amount Paid) -->
-    <section class="financial-panel">
-      <div class="finance-row">
-        <span class="finance-label">বকেয়া অর্থ (Balance Due):</span>
-        <span class="finance-amount">₹ ২,৬৫,০০০/- (Rs. 2,65,000)</span>
-      </div>
-      <div class="finance-row">
-        <span class="finance-label">প্রদত্ত বুকিং অর্থ (Booking Amount Paid):</span>
-        <span class="finance-amount">₹ ৮৫,৫০০/- (Rs. 85,500)</span>
-      </div>
-    </section>
+      <!-- Flat Menu Payment History Table (Blue and White Rows, 6 Payments, Total = 2,67,000) -->
+      <section id="flat-payment-history" class="payment-history-drawer" aria-label="Flat Payment History">
+        <div class="ph-header-bar">
+          <div class="ph-header-title">Flat Payment History Ledger</div>
+          <div class="ph-header-sub">2027 Schedule (6 Installments)</div>
+        </div>
+        <table class="ph-table">
+          <thead>
+            <tr>
+              <th>Sl.</th>
+              <th>Payment Date</th>
+              <th>Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>12 Jan 2027</td>
+              <td>₹ 44,000</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td>22 Feb 2027</td>
+              <td>₹ 44,000</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td>07 Jun 2027</td>
+              <td>₹ 44,000</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>30 Jul 2027</td>
+              <td>₹ 45,000</td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td>23 Sep 2027</td>
+              <td>₹ 44,000</td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td>
+                23 Oct 2027 / 23 Nov 2027
+                <span class="ph-date-note">(23rd Oct Installment Settled on 23 Nov 2027)</span>
+              </td>
+              <td>₹ 46,000</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" class="total-label">Total Payment Received (6 Installments)</td>
+              <td class="total-val">₹ 2,67,000</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </div>
 
     <div class="gold-divider"></div>
 
@@ -706,6 +1153,7 @@
       const insidePage = document.getElementById("inside-page");
       const lockBtn = document.getElementById("lock-btn");
 
+      // Unlock logic
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (input.value.trim() === PASSCODE) {
@@ -720,6 +1168,7 @@
         }
       });
 
+      // Lock document logic
       lockBtn.addEventListener("click", function () {
         input.value = "";
         errorMsg.textContent = "";
@@ -727,6 +1176,48 @@
         lockScreen.style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+
+      // Tab switching between Land Menu and Flat Menu
+      const tabButtons = document.querySelectorAll(".menu-tab-btn");
+      const menuViews = document.querySelectorAll(".menu-view-section");
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const targetId = btn.getAttribute("data-target");
+
+          tabButtons.forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+
+          menuViews.forEach(function (view) {
+            if (view.id === targetId) {
+              view.classList.add("active");
+            } else {
+              view.classList.remove("active");
+            }
+          });
+        });
+      });
+
+      // Payment History Link Toggle Helper
+      function setupPaymentHistoryToggle(linkId, drawerId) {
+        const link = document.getElementById(linkId);
+        const drawer = document.getElementById(drawerId);
+        if (!link || !drawer) return;
+
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const isOpen = drawer.classList.toggle("open");
+          link.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (isOpen) {
+            drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      }
+
+      setupPaymentHistoryToggle("toggle-land-ph", "land-payment-history");
+      setupPaymentHistoryToggle("toggle-flat-ph", "flat-payment-history");
     })();
   </script>
 </body>
